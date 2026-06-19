@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crewmate Protocol — Cryptic Hunt</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0a0c10;
+  --bg2:#0f1218;
+  --bg3:#141820;
+  --panel:#0d1117;
+  --border:#1e2530;
+  --border2:#2a3545;
+  --red:#e84040;
+  --red2:#ff6b6b;
+  --cyan:#00d4ff;
+  --cyan2:#4de9ff;
+  --green:#00ff88;
+  --yellow:#ffd700;
+  --purple:#a855f7;
+  --orange:#ff8c00;
+  --text:#c8d6e5;
+  --text2:#8899aa;
+  --font-display:'Orbitron',monospace;
+  --font-body:'Rajdhani',sans-serif;
+  --font-mono:'Share Tech Mono',monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;overflow-x:hidden;}
+
+/* ===== LANDING PAGE ===== */
+#landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.stars::before,.stars::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background-image:radial-gradient(1px 1px at 10% 20%,#fff 0%,transparent 100%),radial-gradient(1px 1px at 30% 50%,#fff 0%,transparent 100%),radial-gradient(1px 1px at 50% 80%,#fff 0%,transparent 100%),radial-gradient(1px 1px at 70% 30%,#fff 0%,transparent 100%),radial-gradient(1px 1px at 90% 60%,#fff 0%,transparent 100%),radial-gradient(1px 1px at 15% 70%,rgba(255,255,255,0.6) 0%,transparent 100%),radial-gradient(1px 1px at 45% 15%,rgba(255,255,255,0.6) 0%,transparent 100%),radial-gradient(1px 1px at 65% 90%,rgba(255,255,255,0.6) 0%,transparent 100%),radial-gradient(1px 1px at 85% 40%,rgba(255,255,255,0.4) 0%,transparent 100%),radial-gradient(1px 1px at 25% 35%,rgba(255,255,255,0.4) 0%,transparent 100%);animation:twinkle 4s infinite alternate;}
+.stars::after{background-image:radial-gradient(1px 1px at 20% 45%,rgba(200,220,255,0.8) 0%,transparent 100%),radial-gradient(1px 1px at 55% 25%,rgba(200,220,255,0.8) 0%,transparent 100%),radial-gradient(1px 1px at 78% 65%,rgba(200,220,255,0.8) 0%,transparent 100%),radial-gradient(1px 1px at 38% 85%,rgba(200,220,255,0.6) 0%,transparent 100%),radial-gradient(1px 1px at 92% 15%,rgba(200,220,255,0.6) 0%,transparent 100%);animation-delay:2s;animation-duration:3s;}
+@keyframes twinkle{0%{opacity:0.6;}100%{opacity:1;}}
+
+.landing-content{position:relative;z-index:1;text-align:center;max-width:900px;padding:2rem;}
+.landing-badge{display:inline-block;background:rgba(232,64,64,0.15);border:1px solid rgba(232,64,64,0.4);color:var(--red2);font-family:var(--font-display);font-size:10px;letter-spacing:3px;padding:6px 16px;border-radius:3px;margin-bottom:1.5rem;animation:pulse-border 2s infinite;}
+@keyframes pulse-border{0%,100%{border-color:rgba(232,64,64,0.4);}50%{border-color:rgba(232,64,64,0.9);}}
+.landing-title{font-family:var(--font-display);font-size:clamp(2rem,6vw,4rem);font-weight:900;color:#fff;letter-spacing:2px;line-height:1.1;margin-bottom:0.5rem;text-shadow:0 0 40px rgba(0,212,255,0.3);}
+.landing-subtitle{font-family:var(--font-display);font-size:clamp(0.8rem,2vw,1rem);font-weight:400;color:var(--cyan);letter-spacing:6px;margin-bottom:2.5rem;}
+.crewmates-row{display:flex;justify-content:center;gap:1.5rem;margin-bottom:3rem;}
+.crewmate-svg{width:60px;height:70px;animation:float 3s ease-in-out infinite;}
+.crewmate-svg:nth-child(2){animation-delay:0.5s;}
+.crewmate-svg:nth-child(3){animation-delay:1s;}
+.crewmate-svg:nth-child(4){animation-delay:1.5s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.landing-desc{font-family:var(--font-body);font-size:1.1rem;color:var(--text2);max-width:600px;margin:0 auto 2.5rem;line-height:1.7;}
+.landing-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;}
+.btn-primary{background:linear-gradient(135deg,#e84040,#c0202090);border:1px solid var(--red);color:#fff;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:2px;padding:14px 32px;border-radius:4px;cursor:pointer;transition:all 0.2s;text-transform:uppercase;}
+.btn-primary:hover{background:linear-gradient(135deg,#ff5555,#e8404090);box-shadow:0 0 20px rgba(232,64,64,0.4);transform:translateY(-2px);}
+.btn-secondary{background:transparent;border:1px solid var(--cyan);color:var(--cyan);font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:2px;padding:14px 32px;border-radius:4px;cursor:pointer;transition:all 0.2s;text-transform:uppercase;}
+.btn-secondary:hover{background:rgba(0,212,255,0.1);box-shadow:0 0 20px rgba(0,212,255,0.2);}
+.task-flow{display:flex;flex-direction:column;gap:0.5rem;align-items:flex-start;max-width:600px;margin:0 auto 2rem;}
+.task-row{display:flex;align-items:center;gap:1rem;}
+.task-node{display:flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:4px;padding:8px 16px;font-family:var(--font-mono);font-size:12px;color:var(--text2);}
+.task-node .dot{width:8px;height:8px;border-radius:50%;}
+.dot-red{background:var(--red);}
+.dot-green{background:var(--green);}
+.dot-blue{background:var(--cyan);}
+.dot-yellow{background:var(--yellow);}
+.dot-purple{background:var(--purple);}
+.task-connector{width:40px;height:1px;background:var(--border2);margin-left:2rem;}
+.landing-footer{position:relative;z-index:1;text-align:center;padding:2rem;color:var(--text2);font-family:var(--font-mono);font-size:11px;letter-spacing:1px;}
+
+/* ===== GAME LAYOUT ===== */
+#game{display:none;min-height:100vh;}
+.game-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;}
+.game-logo{font-family:var(--font-display);font-size:14px;font-weight:900;color:var(--cyan);letter-spacing:3px;}
+.game-room-label{font-family:var(--font-mono);font-size:11px;color:var(--text2);letter-spacing:2px;}
+.game-timer{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--yellow);letter-spacing:2px;}
+.game-main{display:grid;grid-template-columns:260px 1fr 320px;grid-template-rows:1fr auto;height:calc(100vh - 49px);}
+.panel-left{background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;}
+.panel-center{background:var(--bg);position:relative;overflow:hidden;}
+.panel-right{background:var(--panel);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;}
+.panel-bottom{grid-column:1/-1;background:var(--bg2);border-top:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;gap:2rem;}
+
+/* ===== PANEL HEADERS ===== */
+.panel-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:8px;}
+.panel-title{font-family:var(--font-display);font-size:9px;font-weight:700;color:var(--text2);letter-spacing:2px;text-transform:uppercase;}
+.panel-accent{width:3px;height:14px;background:var(--red);border-radius:1px;}
+.panel-accent.cyan{background:var(--cyan);}
+.panel-accent.green{background:var(--green);}
+
+/* ===== STORY PANEL ===== */
+.story-box{padding:14px;flex:1;overflow-y:auto;}
+.aria-alert{background:rgba(232,64,64,0.08);border:1px solid rgba(232,64,64,0.3);border-radius:4px;padding:10px;margin-bottom:12px;}
+.aria-label{font-family:var(--font-display);font-size:9px;color:var(--red);letter-spacing:2px;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.aria-label::before{content:'⚠';font-size:11px;}
+.aria-text{font-family:var(--font-body);font-size:12px;color:var(--text2);line-height:1.6;}
+.story-text{font-family:var(--font-body);font-size:12px;color:var(--text);line-height:1.7;margin-top:12px;}
+.story-highlight{color:var(--red2);font-weight:600;}
+.story-source{font-family:var(--font-mono);font-size:10px;color:var(--text2);margin-top:10px;border-top:1px solid var(--border);padding-top:10px;}
+
+/* ===== SKELD MAP ===== */
+.map-container{padding:10px;border-top:1px solid var(--border);}
+.map-title{font-family:var(--font-display);font-size:9px;color:var(--text2);letter-spacing:2px;margin-bottom:8px;}
+.skeld-map{width:100%;height:130px;position:relative;}
+.skeld-map svg{width:100%;height:100%;}
+.map-room{cursor:default;transition:all 0.2s;}
+.map-room.active{filter:brightness(1.5);}
+.map-room.current{animation:map-pulse 1.5s infinite;}
+@keyframes map-pulse{0%,100%{filter:brightness(1.3);}50%{filter:brightness(2);}}
+.map-room-label{font-family:var(--font-mono);font-size:5px;fill:#8899aa;text-anchor:middle;}
+.map-room-label.current{fill:#00ff88;}
+
+/* ===== CENTER ROOM ===== */
+.room-display{width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;}
+.room-bg{position:absolute;inset:0;background:var(--bg3);}
+.room-svg{width:100%;height:100%;position:absolute;}
+.room-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.room-title{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:4px;color:#fff;text-align:center;}
+.room-sub{font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:3px;margin-top:3px;}
+
+/* ===== QUESTION PANEL ===== */
+.question-box{padding:0;flex:1;overflow:hidden;display:flex;flex-direction:column;gap:0;background:var(--bg);}
+
+/* ===== IMMERSIVE QUESTIONNAIRE CARD ===== */
+.question-card{display:grid;grid-template-columns:280px 1fr 280px;grid-template-rows:auto 1fr auto;gap:0;height:100%;width:100%;background:linear-gradient(135deg,var(--bg3) 0%,var(--bg2) 50%,var(--bg3) 100%);border:2px solid var(--cyan);border-radius:12px;overflow:hidden;box-shadow:0 0 80px rgba(0,212,255,0.3),inset 0 0 60px rgba(0,212,255,0.1);}
+
+/* Header with progress */
+.q-card-header{background:linear-gradient(90deg,rgba(232,64,64,0.15),rgba(0,212,255,0.15));border-bottom:2px solid var(--cyan);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-radius:10px 10px 0 0;}
+.q-card-title{font-family:var(--font-display);font-size:13px;color:var(--cyan);letter-spacing:3px;font-weight:700;}
+.q-card-progress{font-family:var(--font-display);font-size:12px;color:var(--yellow);letter-spacing:2px;font-weight:700;}
+
+/* Main content container */
+.q-card-content{display:grid;grid-template-columns:280px 1fr 280px;grid-template-rows:1fr auto;gap:2px;flex:1;overflow:hidden;}
+
+/* Left sidebar: ARIA Alerts & Ship Status */
+.q-card-left{background:linear-gradient(135deg,rgba(232,64,64,0.08),rgba(232,64,64,0.03));border-right:2px solid rgba(232,64,64,0.3);padding:16px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;border-left:4px solid var(--red);}
+.q-left-section{display:flex;flex-direction:column;gap:8px;}
+.q-section-title{font-family:var(--font-display);font-size:9px;color:var(--red2);letter-spacing:2px;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid rgba(232,64,64,0.2);}
+.q-alert-box{background:rgba(232,64,64,0.1);border:1px solid rgba(232,64,64,0.3);border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:6px;}
+.q-alert-label{font-family:var(--font-display);font-size:8px;color:var(--red);letter-spacing:2px;display:flex;align-items:center;gap:4px;}
+.q-alert-label::before{content:'⚠';font-size:10px;}
+.q-alert-text{font-family:var(--font-body);font-size:11px;color:var(--text2);line-height:1.5;}
+
+.q-status-list{display:flex;flex-direction:column;gap:4px;}
+.q-status-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-family:var(--font-mono);font-size:10px;}
+.q-status-name{color:var(--text2);}
+.q-status-badge{font-family:var(--font-display);font-size:8px;padding:3px 8px;border-radius:3px;font-weight:700;letter-spacing:1px;}
+.q-status-badge.active{background:rgba(0,212,255,0.15);color:var(--cyan);border:1px solid rgba(0,212,255,0.3);}
+.q-status-badge.corrupt{background:rgba(232,64,64,0.15);color:var(--red2);border:1px solid rgba(232,64,64,0.3);}
+.q-status-badge.ok{background:rgba(0,255,136,0.15);color:var(--green);border:1px solid rgba(0,255,136,0.3);}
+
+/* Center: Character Display */
+.q-card-center{background:linear-gradient(135deg,rgba(0,212,255,0.08),rgba(0,212,255,0.03));border-left:2px solid rgba(0,212,255,0.3);border-right:2px solid rgba(0,212,255,0.3);padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;grid-column:2;grid-row:1/3;}
+.q-character-label{font-family:var(--font-display);font-size:9px;color:var(--cyan);letter-spacing:2px;text-transform:uppercase;}
+.q-character-display{width:180px;height:220px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(0,212,255,0.1),rgba(0,212,255,0.02));border:2px solid rgba(0,212,255,0.2);border-radius:8px;padding:10px;position:relative;}
+.q-character-display::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,0.1),transparent);border-radius:8px;pointer-events:none;}
+.q-character-svg{width:100%;height:100%;filter:drop-shadow(0 8px 16px rgba(0,212,255,0.4));}
+.q-character-name{font-family:var(--font-mono);font-size:11px;color:var(--text2);text-align:center;}
+
+/* Right sidebar: Question & Options */
+.q-card-right{background:linear-gradient(135deg,rgba(0,212,255,0.08),rgba(0,212,255,0.03));border-left:2px solid rgba(0,212,255,0.3);padding:16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;border-right:4px solid var(--cyan);grid-column:3;grid-row:1;}
+.q-label{font-family:var(--font-display);font-size:8px;color:var(--cyan);letter-spacing:2px;text-transform:uppercase;}
+.q-number{font-family:var(--font-display);font-size:16px;font-weight:700;color:#fff;margin-bottom:6px;}
+.q-text{font-family:var(--font-body);font-size:13px;color:var(--text);line-height:1.5;margin-bottom:10px;padding:10px;background:rgba(0,212,255,0.05);border-left:3px solid var(--cyan);border-radius:4px;}
+.q-options{display:flex;flex-direction:column;gap:6px;}
+.q-option{background:rgba(255,255,255,0.03);border:1.5px solid var(--border2);border-radius:4px;padding:9px 12px;font-family:var(--font-body);font-size:12px;color:var(--text);cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:8px;text-align:left;}
+.q-option:hover{background:rgba(0,212,255,0.08);border-color:rgba(0,212,255,0.4);transform:translateX(4px);}
+.q-option.selected{background:rgba(0,212,255,0.12);border-color:var(--cyan);color:#fff;box-shadow:0 0 12px rgba(0,212,255,0.2);}
+.q-option.correct{background:rgba(0,255,136,0.12);border-color:var(--green);color:var(--green);box-shadow:0 0 12px rgba(0,255,136,0.2);}
+.q-option.wrong{background:rgba(232,64,64,0.12);border-color:var(--red);color:var(--red2);box-shadow:0 0 12px rgba(232,64,64,0.2);}
+.q-opt-key{font-family:var(--font-display);font-size:9px;font-weight:700;color:var(--cyan);min-width:16px;padding:2px 6px;background:rgba(0,212,255,0.1);border-radius:3px;}
+
+/* Bottom: Story & Submit */
+.q-card-bottom{background:linear-gradient(90deg,rgba(232,64,64,0.1),rgba(0,212,255,0.1));border-top:2px solid var(--cyan);padding:12px 16px;display:flex;align-items:center;gap:12px;grid-column:2/4;flex-wrap:wrap;}
+.q-story-section{flex:1;display:flex;flex-direction:column;gap:6px;}
+.q-story-label{font-family:var(--font-display);font-size:8px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;}
+.q-story-text{font-family:var(--font-body);font-size:11px;color:var(--text);line-height:1.4;}
+.q-feedback-msg{font-family:var(--font-mono);font-size:10px;text-align:center;padding:6px 10px;border-radius:4px;flex:0 1 auto;}
+.q-feedback-msg.ok{background:rgba(0,255,136,0.15);color:var(--green);border:1px solid rgba(0,255,136,0.3);}
+.q-feedback-msg.fail{background:rgba(232,64,64,0.15);color:var(--red2);border:1px solid rgba(232,64,64,0.3);}
+.feedback-msg{font-family:var(--font-mono);font-size:10px;text-align:center;padding:6px 10px;border-radius:4px;}
+.feedback-msg.ok{background:rgba(0,255,136,0.15);color:var(--green);border:1px solid rgba(0,255,136,0.3);}
+.feedback-msg.fail{background:rgba(232,64,64,0.15);color:var(--red2);border:1px solid rgba(232,64,64,0.3);}
+.btn-submit{background:linear-gradient(135deg,var(--red),#c0202090);border:1px solid var(--red);color:#fff;font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:2px;padding:10px 20px;border-radius:4px;cursor:pointer;transition:all 0.2s;text-transform:uppercase;white-space:nowrap;box-shadow:0 4px 12px rgba(232,64,64,0.2);}
+.btn-submit:hover{background:linear-gradient(135deg,#ff5555,#e8404090);box-shadow:0 6px 16px rgba(232,64,64,0.4);transform:translateY(-2px);}
+.btn-submit:disabled{opacity:0.4;cursor:not-allowed;}
+.text-input{background:rgba(0,0,0,0.3);border:1px solid var(--border2);border-radius:4px;padding:10px 12px;font-family:var(--font-mono);font-size:12px;color:var(--text);width:100%;outline:none;transition:border-color 0.2s;}
+.text-input:focus{border-color:var(--cyan);}
+
+/* ===== PROGRESS BAR ===== */
+.prog-label{font-family:var(--font-display);font-size:9px;color:var(--text2);letter-spacing:2px;}
+.prog-bar-wrap{flex:1;height:6px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden;}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:3px;transition:width 0.5s ease;}
+.prog-count{font-family:var(--font-display);font-size:11px;font-weight:700;color:var(--cyan);min-width:60px;text-align:right;}
+.round-indicators{display:flex;gap:6px;}
+.round-dot{width:10px;height:10px;border-radius:50%;background:var(--border2);border:1px solid var(--border);transition:all 0.3s;}
+.round-dot.done{background:var(--green);border-color:var(--green);}
+.round-dot.active{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 8px rgba(0,212,255,0.5);}
+
+/* ===== STATUS LIST ===== */
+.status-list{padding:0 14px;display:flex;flex-direction:column;gap:4px;}
+.status-item{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.03);font-family:var(--font-mono);font-size:10px;color:var(--text2);}
+.status-tag{font-size:9px;font-family:var(--font-display);letter-spacing:1px;padding:2px 7px;border-radius:2px;}
+.status-tag.corrupt{background:rgba(232,64,64,0.15);color:var(--red2);border:1px solid rgba(232,64,64,0.3);}
+.status-tag.ok{background:rgba(0,255,136,0.1);color:var(--green);border:1px solid rgba(0,255,136,0.2);}
+.status-tag.active{background:rgba(0,212,255,0.1);color:var(--cyan);border:1px solid rgba(0,212,255,0.3);}
+
+/* ===== MODULE VIEWER (R2) ===== */
+.module-buttons{display:flex;gap:6px;padding:10px 14px;flex-wrap:wrap;}
+.mod-btn{background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:3px;padding:5px 12px;font-family:var(--font-display);font-size:9px;color:var(--text2);cursor:pointer;transition:all 0.15s;letter-spacing:1px;}
+.mod-btn:hover{border-color:var(--border);color:var(--text);}
+.mod-btn.active{background:rgba(232,64,64,0.1);border-color:var(--red);color:var(--red2);}
+.mod-btn.solved{background:rgba(0,255,136,0.08);border-color:var(--green);color:var(--green);}
+.code-block{margin:0 14px;background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.code-header{background:rgba(255,255,255,0.03);padding:6px 12px;font-family:var(--font-display);font-size:9px;color:var(--red2);letter-spacing:2px;border-bottom:1px solid var(--border);}
+.code-body{padding:10px 12px;font-family:var(--font-mono);font-size:11px;color:var(--text);line-height:1.8;white-space:pre;overflow-x:auto;}
+.code-line{display:flex;gap:10px;}
+.code-ln{color:var(--text2);min-width:20px;user-select:none;}
+.code-txt{color:#c8d6e5;}
+.code-txt .kw{color:#ff79c6;}
+.code-txt .fn{color:#50fa7b;}
+.code-txt .str{color:#f1fa8c;}
+.code-txt .cm{color:#6272a4;}
+.code-txt .num{color:#bd93f9;}
+
+/* ===== R3 NAV ===== */
+.r3-hint{background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.15);border-radius:4px;padding:12px;font-family:var(--font-mono);font-size:11px;color:var(--text2);line-height:1.7;}
+.r3-hint .highlight{color:var(--cyan);}
+
+/* ===== R4 QR MAP ===== */
+.qr-fragments{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px 14px;}
+.qr-frag{background:rgba(255,255,255,0.02);border:1px solid var(--border2);border-radius:4px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;font-family:var(--font-mono);font-size:10px;color:var(--text2);}
+.qr-frag:hover{border-color:var(--cyan);background:rgba(0,212,255,0.05);}
+.qr-frag.collected{border-color:var(--green);background:rgba(0,255,136,0.05);}
+.qr-frag svg{width:80%;height:80%;opacity:0.6;}
+.qr-frag.collected svg{opacity:1;}
+
+/* ===== R5 FOLDERS ===== */
+.folder-grid{display:flex;flex-direction:column;gap:8px;padding:8px 14px;}
+.folder-item{background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:4px;padding:10px 12px;cursor:pointer;transition:all 0.15s;}
+.folder-item:hover{border-color:var(--cyan);background:rgba(0,212,255,0.04);}
+.folder-item.selected{border-color:var(--yellow);background:rgba(255,215,0,0.06);}
+.folder-name{font-family:var(--font-display);font-size:10px;color:#fff;letter-spacing:1px;margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+.folder-meta{font-family:var(--font-mono);font-size:10px;color:var(--text2);}
+.anomaly-count{font-family:var(--font-display);font-size:9px;padding:2px 7px;border-radius:2px;}
+.anomaly-count.low{background:rgba(0,255,136,0.1);color:var(--green);}
+.anomaly-count.high{background:rgba(232,64,64,0.1);color:var(--red2);}
+
+/* ===== TRANSITION ===== */
+#transition{display:none;position:fixed;inset:0;background:var(--bg);z-index:100;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.trans-icon{font-size:60px;margin-bottom:1rem;animation:spin-in 0.6s ease;}
+@keyframes spin-in{from{transform:scale(0) rotate(-180deg);opacity:0;}to{transform:scale(1) rotate(0);opacity:1;}}
+.trans-title{font-family:var(--font-display);font-size:2rem;font-weight:900;color:var(--green);letter-spacing:3px;margin-bottom:0.5rem;}
+.trans-sub{font-family:var(--font-mono);font-size:12px;color:var(--text2);letter-spacing:2px;margin-bottom:2rem;}
+.trans-bar{width:400px;max-width:80vw;height:4px;background:rgba(255,255,255,0.05);border-radius:2px;overflow:hidden;}
+.trans-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:2px;width:0;transition:width 2s ease;}
+
+/* ===== WIN SCREEN ===== */
+#win{display:none;position:fixed;inset:0;background:var(--bg);z-index:200;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.win-title{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:var(--green);letter-spacing:3px;margin-bottom:0.5rem;animation:glow 2s infinite alternate;}
+@keyframes glow{from{text-shadow:0 0 20px rgba(0,255,136,0.3);}to{text-shadow:0 0 60px rgba(0,255,136,0.8);}}
+.win-time{font-family:var(--font-display);font-size:2rem;color:var(--yellow);margin:1rem 0;}
+.win-msg{font-family:var(--font-body);font-size:1.1rem;color:var(--text2);max-width:500px;line-height:1.7;margin-bottom:2rem;}
+
+/* ===== POPUP / MODAL ===== */
+#popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:50;align-items:center;justify-content:center;}
+#popup-overlay.visible{display:flex;}
+.popup{background:var(--bg2);border:1px solid var(--border2);border-radius:6px;width:min(700px,95vw);max-height:90vh;overflow:hidden;display:flex;flex-direction:column;}
+.popup-header{background:var(--bg3);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;}
+.popup-title{font-family:var(--font-display);font-size:11px;font-weight:700;color:var(--red2);letter-spacing:2px;}
+.popup-close{background:none;border:none;color:var(--text2);font-size:18px;cursor:pointer;line-height:1;}
+.popup-close:hover{color:#fff;}
+.popup-body{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
+.module-active-nodes{display:flex;gap:8px;padding:8px 14px;overflow-x:auto;}
+.module-node{background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:3px;padding:6px 10px;text-align:center;min-width:70px;cursor:pointer;transition:all 0.15s;}
+.module-node:hover{border-color:var(--border);}
+.module-node.corrupt{border-color:rgba(232,64,64,0.4);}
+.module-node .node-num{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--red2);}
+.module-node .node-name{font-family:var(--font-mono);font-size:8px;color:var(--text2);margin-top:2px;}
+.module-node .node-status{font-family:var(--font-display);font-size:7px;color:var(--red);letter-spacing:1px;margin-top:2px;}
+.module-node.solved .node-num{color:var(--green);}
+.module-node.solved .node-status{color:var(--green);}
+
+/* ===== HIDDEN MESSAGE (R3) ===== */
+/* SECRET: SKELD_ACCESS_CODE_7749 */
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<!-- ===== LANDING PAGE ===== -->
+<div id="landing">
+  <div class="landing-content">
+    <div class="landing-badge">⬡ CLASSIFIED OPERATION — CREWMATE PROTOCOL ⬡</div>
+    <div class="landing-title">CREWMATE<br>PROTOCOL</div>
+    <div class="landing-subtitle">CRYPTIC HUNT — SEASON 01</div>
+
+    <div class="crewmates-row">
+      <!-- Blue crewmate -->
+      <svg class="crewmate-svg" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="30" cy="52" rx="20" ry="14" fill="#1565C0"/>
+        <rect x="10" y="42" width="12" height="18" rx="3" fill="#0D47A1"/>
+        <rect x="38" y="42" width="12" height="18" rx="3" fill="#0D47A1"/>
+        <ellipse cx="30" cy="30" rx="20" ry="22" fill="#1565C0"/>
+        <rect x="14" y="22" width="32" height="14" rx="7" fill="#4FC3F7" opacity="0.9"/>
+      </svg>
+      <!-- Red crewmate -->
+      <svg class="crewmate-svg" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="30" cy="52" rx="20" ry="14" fill="#B71C1C"/>
+        <rect x="10" y="42" width="12" height="18" rx="3" fill="#7F0000"/>
+        <rect x="38" y="42" width="12" height="18" rx="3" fill="#7F0000"/>
+        <ellipse cx="30" cy="30" rx="20" ry="22" fill="#C62828"/>
+        <rect x="14" y="22" width="32" height="14" rx="7" fill="#4FC3F7" opacity="0.9"/>
+        <path d="M 10 15 Q 8 5 20 4 Q 30 2 30 12" stroke="#8B0000" stroke-width="3" fill="none"/>
+      </svg>
+      <!-- Green crewmate -->
+      <svg class="crewmate-svg" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="30" cy="52" rx="20" ry="14" fill="#2E7D32"/>
+        <rect x="10" y="42" width="12" height="18" rx="3" fill="#1B5E20"/>
+        <rect x="38" y="42" width="12" height="18" rx="3" fill="#1B5E20"/>
+        <ellipse cx="30" cy="30" rx="20" ry="22" fill="#388E3C"/>
+        <rect x="14" y="22" width="32" height="14" rx="7" fill="#4FC3F7" opacity="0.9"/>
+      </svg>
+      <!-- Purple crewmate -->
+      <svg class="crewmate-svg" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="30" cy="52" rx="20" ry="14" fill="#4A148C"/>
+        <rect x="10" y="42" width="12" height="18" rx="3" fill="#311B92"/>
+        <rect x="38" y="42" width="12" height="18" rx="3" fill="#311B92"/>
+        <ellipse cx="30" cy="30" rx="20" ry="22" fill="#6A1B9A"/>
+        <rect x="14" y="22" width="32" height="14" rx="7" fill="#4FC3F7" opacity="0.9"/>
+      </svg>
+    </div>
+
+    <p class="landing-desc">Someone on the crew is an impostor. Five rooms. Five sets of challenges. One truth. Can you decode the anomalies before time runs out?</p>
+
+    <div class="landing-buttons">
+      <button class="btn-primary" onclick="startGame()">▶ START PLAYING</button>
+      <button class="btn-secondary" onclick="showHowToPlay()">? HOW TO PLAY</button>
+    </div>
+
+    <div style="max-width:580px;margin:0 auto;">
+      <div style="font-family:var(--font-display);font-size:9px;color:var(--text2);letter-spacing:3px;margin-bottom:1rem;text-align:left;">MISSION TASKS</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="task-node"><span class="dot dot-red"></span> TASK 1: ADMIN — MCQ Tech Quiz (20 Qs)</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-left:2rem;">
+          <div style="width:1px;height:20px;background:var(--border2);margin-left:7px;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-left:2rem;">
+          <div class="task-node"><span class="dot dot-green"></span> TASK 2: ELECTRICAL — Code Debugging (5 Modules)</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-left:2rem;">
+          <div style="width:1px;height:20px;background:var(--border2);margin-left:7px;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-left:2rem;">
+          <div class="task-node"><span class="dot dot-blue"></span> TASK 3: NAVIGATION — Source Code Hunt</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-left:2rem;">
+          <div style="width:1px;height:20px;background:var(--border2);margin-left:7px;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-left:2rem;">
+          <div class="task-node"><span class="dot dot-yellow"></span> TASK 4: FULL MAP — QR Fragment Hunt</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-left:2rem;">
+          <div style="width:1px;height:20px;background:var(--border2);margin-left:7px;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-left:2rem;">
+          <div class="task-node"><span class="dot dot-purple"></span> TASK 5: MEDBAY — Find the Impostor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="landing-footer">
+    <div>BROUGHT TO YOU BY — CREWMATE PROTOCOL TEAM</div>
+    <div style="margin-top:4px;opacity:0.5;">ALL TASKS AWAIT — GOOD LUCK, CREWMATE</div>
+  </div>
+</div>
+
+<!-- ===== GAME ===== -->
+<div id="game">
+  <div class="game-header">
+    <div class="game-logo">CREWMATE PROTOCOL</div>
+    <div class="game-room-label" id="room-label">SECTOR: ADMIN</div>
+    <div class="game-timer" id="timer">00:00:00</div>
+  </div>
+
+  <div class="game-main">
+    <!-- LEFT PANEL -->
+    <div class="panel-left">
+      <div class="panel-header"><div class="panel-accent"></div><div class="panel-title">MISSION LOG</div></div>
+      <div class="story-box">
+        <div class="aria-alert">
+          <div class="aria-label">ARIA ALERT</div>
+          <div class="aria-text" id="aria-text">Unauthorized access detected in ship systems. Someone sabotaged core modules before the blackout. All crew must complete verification tasks.</div>
+        </div>
+        <div class="story-text" id="story-text">You're the last analyst aboard SKELD-9. The lights went out 3 minutes ago. ARIA is routing backup power. Find the anomalies before they vanish into the vents.</div>
+        <div class="story-source">— ARIA, SKELD-9 <span class="story-highlight" id="story-round-label">ROUND 1/5</span></div>
+      </div>
+
+      <!-- SHIP STATUS -->
+      <div class="panel-header" style="margin-top:auto;"><div class="panel-accent"></div><div class="panel-title">SHIP STATUS</div></div>
+      <div class="status-list" id="status-list">
+        <div class="status-item">ADMIN <span class="status-tag active" id="st-1">ACTIVE</span></div>
+        <div class="status-item">ELECTRICAL <span class="status-tag corrupt" id="st-2">CORRUPT</span></div>
+        <div class="status-item">NAVIGATION <span class="status-tag corrupt" id="st-3">CORRUPT</span></div>
+        <div class="status-item">QR SWEEP <span class="status-tag corrupt" id="st-4">CORRUPT</span></div>
+        <div class="status-item">MEDBAY <span class="status-tag corrupt" id="st-5">CORRUPT</span></div>
+      </div>
+
+      <!-- SKELD MAP -->
+      <div class="map-container">
+        <div class="map-title">SYSTEM OVERVIEW — SKELD-9</div>
+        <div class="skeld-map">
+          <svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ship outline -->
+            <rect x="2" y="2" width="236" height="126" rx="8" fill="#0a0c10" stroke="#1e2530" stroke-width="1"/>
+            <!-- Cafeteria -->
+            <rect id="map-admin" x="10" y="10" width="55" height="38" rx="3" fill="#1a2535" stroke="#00d4ff" stroke-width="1.5"/>
+            <text x="37" y="32" class="map-room-label current" font-size="5">ADMIN</text>
+            <!-- Electrical -->
+            <rect id="map-elec" x="10" y="56" width="45" height="32" rx="3" fill="#1a2535" stroke="#e84040" stroke-width="1"/>
+            <text x="32" y="75" class="map-room-label" font-size="5">ELEC</text>
+            <!-- Navigation -->
+            <rect id="map-nav" x="65" y="10" width="55" height="32" rx="3" fill="#1a2535" stroke="#e84040" stroke-width="1"/>
+            <text x="92" y="30" class="map-room-label" font-size="5">NAVIG</text>
+            <!-- Reactor -->
+            <rect id="map-react" x="130" y="10" width="50" height="32" rx="3" fill="#1a2535" stroke="#e84040" stroke-width="1"/>
+            <text x="155" y="30" class="map-room-label" font-size="5">REACT</text>
+            <!-- MedBay -->
+            <rect id="map-med" x="185" y="10" width="50" height="32" rx="3" fill="#1a2535" stroke="#e84040" stroke-width="1"/>
+            <text x="210" y="30" class="map-room-label" font-size="5">MEDBAY</text>
+            <!-- Storage -->
+            <rect id="map-stor" x="130" y="56" width="50" height="32" rx="3" fill="#0f1520" stroke="#1e2530" stroke-width="0.5"/>
+            <text x="155" y="75" class="map-room-label" font-size="4.5">STORAGE</text>
+            <!-- Comms -->
+            <rect id="map-comms" x="185" y="56" width="50" height="32" rx="3" fill="#0f1520" stroke="#1e2530" stroke-width="0.5"/>
+            <text x="210" y="75" class="map-room-label" font-size="4.5">COMMS</text>
+            <!-- O2 -->
+            <rect id="map-o2" x="65" y="56" width="45" height="32" rx="3" fill="#0f1520" stroke="#1e2530" stroke-width="0.5"/>
+            <text x="87" y="75" class="map-room-label" font-size="4.5">O2</text>
+            <!-- Bottom corridor -->
+            <rect x="10" y="95" width="225" height="28" rx="3" fill="#0f1520" stroke="#1e2530" stroke-width="0.5"/>
+            <text x="122" y="112" class="map-room-label" font-size="4.5">LOWER CORRIDOR</text>
+            <!-- Connector lines -->
+            <line x1="65" y1="29" x2="65" y2="29" stroke="#1e2530" stroke-width="0.5"/>
+            <!-- Active marker -->
+            <circle id="map-marker" cx="37" cy="29" r="3" fill="#00ff88" opacity="0.9">
+              <animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER PANEL -->
+    <div class="panel-center">
+      <div class="room-display">
+        <div class="room-bg" id="room-bg"></div>
+        <!-- Room SVG backgrounds rendered per round -->
+        <svg class="room-svg" viewBox="0 0 700 500" id="room-svg" xmlns="http://www.w3.org/2000/svg">
+          <!-- ADMIN ROOM (Round 1) -->
+          <g id="room-admin">
+            <!-- Floor tiles -->
+            <rect x="0" y="0" width="700" height="500" fill="#0a0e14"/>
+            <!-- Grid floor -->
+            <line x1="0" y1="100" x2="700" y2="100" stroke="#1a2030" stroke-width="0.5"/>
+            <line x1="0" y1="200" x2="700" y2="200" stroke="#1a2030" stroke-width="0.5"/>
+            <line x1="0" y1="300" x2="700" y2="300" stroke="#1a2030" stroke-width="0.5"/>
+            <line x1="0" y1="400" x2="700" y2="400" stroke="#1a2030" stroke-width="0.5"/>
+            <line x1="100" y1="0" x2="100" y2="500" stroke="#1a2030" stroke-width="0.5"/>
+            <line x1="200" y1="0" x2="200" y2="500" stroke="#1a2030" stroke-width="0.5"/>
+            <line x1="300" y1="0" x2="300" y2="500" stroke="#1a2030" stroke-width="0.5"/>
+            <line x1="400" y1="0" x2="400" y2="500" stroke="#1a2030" stroke-width="0.5"/>
+            <line x1="500" y1="0" x2="500" y2="500" stroke="#1a2030" stroke-width="0.5"/>
+            <line x1="600" y1="0" x2="600" y2="500" stroke="#1a2030" stroke-width="0.5"/>
+            <!-- Central console -->
+            <rect x="200" y="150" width="300" height="200" rx="8" fill="#0d1420" stroke="#00d4ff" stroke-width="1.5"/>
+            <rect x="215" y="165" width="270" height="160" rx="5" fill="#080c14"/>
+            <!-- Screen glow -->
+            <rect x="220" y="170" width="260" height="150" rx="3" fill="#001a2e" stroke="#00d4ff" stroke-width="0.5" opacity="0.6"/>
+            <text x="350" y="250" fill="#00d4ff" font-size="14" text-anchor="middle" font-family="monospace" opacity="0.8">ADMIN TERMINAL</text>
+            <text x="350" y="270" fill="#4de9ff" font-size="9" text-anchor="middle" font-family="monospace" opacity="0.5">AUTHORIZATION REQUIRED</text>
+            <!-- Side panels -->
+            <rect x="60" y="180" width="110" height="130" rx="4" fill="#0d1420" stroke="#1e2840" stroke-width="1"/>
+            <text x="115" y="247" fill="#4de9ff" font-size="8" text-anchor="middle" font-family="monospace" opacity="0.6">CREW LOGS</text>
+            <rect x="530" y="180" width="110" height="130" rx="4" fill="#0d1420" stroke="#1e2840" stroke-width="1"/>
+            <text x="585" y="247" fill="#4de9ff" font-size="8" text-anchor="middle" font-family="monospace" opacity="0.6">SENSOR DATA</text>
+            <!-- Blinking lights -->
+            <circle cx="220" cy="180" r="4" fill="#00ff88" opacity="0.8"><animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="240" cy="180" r="4" fill="#00d4ff" opacity="0.6"><animate attributeName="opacity" values="0.6;1;0.6" dur="1.5s" repeatCount="indefinite" begin="0.5s"/></circle>
+            <circle cx="260" cy="180" r="4" fill="#ffd700" opacity="0.7"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3s" repeatCount="indefinite"/></circle>
+          </g>
+
+          <!-- ELECTRICAL ROOM (Round 2) - hidden initially -->
+          <g id="room-elec" display="none">
+            <rect x="0" y="0" width="700" height="500" fill="#080a0c"/>
+            <!-- Sparks effect with lines -->
+            <line x1="0" y1="120" x2="700" y2="120" stroke="#1a1e24" stroke-width="0.5"/>
+            <line x1="0" y1="240" x2="700" y2="240" stroke="#1a1e24" stroke-width="0.5"/>
+            <line x1="0" y1="360" x2="700" y2="360" stroke="#1a1e24" stroke-width="0.5"/>
+            <!-- Fuse box -->
+            <rect x="250" y="100" width="200" height="300" rx="6" fill="#0d1018" stroke="#e84040" stroke-width="1.5"/>
+            <rect x="265" y="115" width="170" height="270" rx="4" fill="#060810"/>
+            <!-- Circuit nodes -->
+            <circle cx="300" cy="160" r="8" fill="#e84040" opacity="0.7"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="0.8s" repeatCount="indefinite"/></circle>
+            <circle cx="350" cy="160" r="8" fill="#ffd700" opacity="0.5"/>
+            <circle cx="400" cy="160" r="8" fill="#e84040" opacity="0.7"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.2s" repeatCount="indefinite" begin="0.3s"/></circle>
+            <!-- Sparks -->
+            <line x1="300" y1="160" x2="310" y2="150" stroke="#ffd700" stroke-width="1.5" opacity="0.8"><animate attributeName="opacity" values="0;1;0" dur="0.4s" repeatCount="indefinite"/></line>
+            <line x1="400" y1="160" x2="415" y2="148" stroke="#ffd700" stroke-width="1.5" opacity="0.8"><animate attributeName="opacity" values="0;1;0" dur="0.6s" repeatCount="indefinite" begin="0.2s"/></line>
+            <text x="350" y="300" fill="#e84040" font-size="10" text-anchor="middle" font-family="monospace" opacity="0.5">POWER FAILURE</text>
+            <text x="350" y="320" fill="#ff4040" font-size="8" text-anchor="middle" font-family="monospace" opacity="0.3">CORE SYSTEMS COMPROMISED</text>
+          </g>
+
+          <!-- NAVIGATION (Round 3) -->
+          <g id="room-nav" display="none">
+            <rect x="0" y="0" width="700" height="500" fill="#050a12"/>
+            <!-- Star field -->
+            <circle cx="100" cy="80" r="1" fill="#fff" opacity="0.5"/>
+            <circle cx="200" cy="150" r="1.5" fill="#fff" opacity="0.7"/>
+            <circle cx="350" cy="50" r="1" fill="#fff" opacity="0.4"/>
+            <circle cx="500" cy="120" r="1" fill="#fff" opacity="0.6"/>
+            <circle cx="600" cy="200" r="1.5" fill="#fff" opacity="0.5"/>
+            <circle cx="80" cy="300" r="1" fill="#fff" opacity="0.3"/>
+            <circle cx="620" cy="350" r="1" fill="#fff" opacity="0.6"/>
+            <circle cx="450" cy="400" r="1" fill="#fff" opacity="0.4"/>
+            <!-- Navigation console -->
+            <rect x="175" y="120" width="350" height="260" rx="8" fill="#050d18" stroke="#4de9ff" stroke-width="1"/>
+            <!-- Star map display -->
+            <rect x="190" y="135" width="320" height="200" rx="4" fill="#020810"/>
+            <!-- Navigation lines -->
+            <line x1="350" y1="235" x2="440" y2="180" stroke="#00d4ff" stroke-width="0.5" opacity="0.3"/>
+            <line x1="350" y1="235" x2="270" y2="200" stroke="#00d4ff" stroke-width="0.5" opacity="0.3"/>
+            <line x1="350" y1="235" x2="380" y2="290" stroke="#00d4ff" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="350" cy="235" r="6" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.6"/>
+            <circle cx="350" cy="235" r="3" fill="#00d4ff" opacity="0.8"/>
+            <!-- Ships path dots -->
+            <circle cx="440" cy="180" r="3" fill="#ffd700" opacity="0.7"/>
+            <circle cx="270" cy="200" r="3" fill="#ff6b6b" opacity="0.7"/>
+            <circle cx="380" cy="290" r="3" fill="#00ff88" opacity="0.7"/>
+            <text x="350" y="360" fill="#4de9ff" font-size="9" text-anchor="middle" font-family="monospace" opacity="0.4">NAVIGATION SYSTEMS ONLINE</text>
+          </g>
+
+          <!-- QR MAP (Round 4) -->
+          <g id="room-map" display="none">
+            <rect x="0" y="0" width="700" height="500" fill="#080a0c"/>
+            <!-- Full Skeld outline suggestion -->
+            <rect x="50" y="40" width="600" height="420" rx="12" fill="#0a0e14" stroke="#1e2530" stroke-width="1"/>
+            <!-- Rooms of Skeld -->
+            <rect x="80" y="70" width="100" height="70" rx="4" fill="#0d1420" stroke="#1e2840" stroke-width="1"/>
+            <text x="130" y="110" fill="#4de9ff" font-size="8" text-anchor="middle" font-family="monospace" opacity="0.6">CAFETERIA</text>
+            <rect x="210" y="70" width="80" height="60" rx="4" fill="#0d1420" stroke="#1e2840" stroke-width="1"/>
+            <text x="250" y="104" fill="#4de9ff" font-size="7" text-anchor="middle" font-family="monospace" opacity="0.6">ADMIN</text>
+            <rect x="310" y="70" width="90" height="60" rx="4" fill="#0d1420" stroke="#1e2840" stroke-width="1"/>
+            <text x="355" y="104" fill="#4de9ff" font-size="7" text-anchor="middle" font-family="monospace" opacity="0.6">NAVIGATION</text>
+            <rect x="420" y="70" width="90" height="60" rx="4" fill="#0d1420" stroke="#1e2840" stroke-width="1"/>
+            <text x="465" y="104" fill="#4de9ff" font-size="7" text-anchor="middle" font-family="monospace" opacity="0.6">WEAPONS</text>
+            <rect x="530" y="70" width="90" height="60" rx="4" fill="#0d1420" stroke="#1e2840" stroke-width="1"/>
+            <text x="575" y="104" fill="#4de9ff" font-size="7" text-anchor="middle" font-family="monospace" opacity="0.6">SHIELDS</text>
+            <!-- Middle row -->
+            <rect x="80" y="175" width="80" height="60" rx="4" fill="#0d1420" stroke="#1e2840" stroke-width="1"/>
+            <text x="120" y="208" fill="#4de9ff" font-size="6" text-anchor="middle" font-family="monospace" opacity="0.6">ELEC</text>
+            <rect x="180" y="175" width="80" height="60" rx="4" fill="#0d1420" stroke="#1e2840" stroke-width="1"/>
+            <text x="220" y="208" fill="#4de9ff" font-size="6" text-anchor="middle" font-family="monospace" opacity="0.6">STORAGE</text>
+            <rect x="280" y="175" width="200" height="90" rx="4" fill="#0d1420" stroke="#1e2840" stroke-width="1"/>
+            <text x="380" y="224" fill="#4de9ff" font-size="7" text-anchor="middle" font-family="monospace" opacity="0.6">REACTOR</text>
+            <rect x="500" y="175" width="110" height="60" rx="4" fill="#0d1420" stroke="#1e2840" stroke-width="1"/>
+            <text x="555" y="208" fill="#4de9ff" font-size="6" text-anchor="middle" font-family="monospace" opacity="0.6">MEDBAY</text>
+            <!-- QR glow fragments -->
+            <rect x="82" y="72" width="18" height="18" rx="2" fill="none" stroke="#ffd700" stroke-width="1" opacity="0.5"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite"/></rect>
+            <rect x="312" y="72" width="18" height="18" rx="2" fill="none" stroke="#ffd700" stroke-width="1" opacity="0.5"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="2.5s" repeatCount="indefinite" begin="0.5s"/></rect>
+            <rect x="422" y="72" width="18" height="18" rx="2" fill="none" stroke="#ffd700" stroke-width="1" opacity="0.5"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="1.8s" repeatCount="indefinite" begin="1s"/></rect>
+            <rect x="502" y="177" width="18" height="18" rx="2" fill="none" stroke="#ffd700" stroke-width="1" opacity="0.5"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="3s" repeatCount="indefinite" begin="0.3s"/></rect>
+            <rect x="82" y="177" width="18" height="18" rx="2" fill="none" stroke="#ffd700" stroke-width="1" opacity="0.5"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="2.2s" repeatCount="indefinite" begin="0.8s"/></rect>
+          </g>
+
+          <!-- MEDBAY (Round 5) -->
+          <g id="room-medbay" display="none">
+            <rect x="0" y="0" width="700" height="500" fill="#08060e"/>
+            <!-- Med lines -->
+            <line x1="0" y1="100" x2="700" y2="100" stroke="#150d25" stroke-width="0.5"/>
+            <line x1="0" y1="200" x2="700" y2="200" stroke="#150d25" stroke-width="0.5"/>
+            <line x1="0" y1="300" x2="700" y2="300" stroke="#150d25" stroke-width="0.5"/>
+            <line x1="0" y1="400" x2="700" y2="400" stroke="#150d25" stroke-width="0.5"/>
+            <!-- Scan machine -->
+            <rect x="220" y="130" width="260" height="240" rx="8" fill="#0a0818" stroke="#a855f7" stroke-width="1.2"/>
+            <rect x="235" y="145" width="230" height="210" rx="4" fill="#05040c"/>
+            <text x="350" y="255" fill="#a855f7" font-size="10" text-anchor="middle" font-family="monospace" opacity="0.5">CREWMATE SCAN</text>
+            <text x="350" y="275" fill="#a855f7" font-size="8" text-anchor="middle" font-family="monospace" opacity="0.3">IMPOSTOR DETECTION ACTIVE</text>
+            <!-- Scan lines -->
+            <line x1="240" y1="220" x2="460" y2="220" stroke="#a855f7" stroke-width="0.8" opacity="0.3">
+              <animate attributeName="y1" values="160;330;160" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="y2" values="160;330;160" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.1;0.6;0.1" dur="2s" repeatCount="indefinite"/>
+            </line>
+            <circle cx="350" cy="230" r="30" fill="none" stroke="#a855f7" stroke-width="0.5" opacity="0.3"/>
+          </g>
+        </svg>
+
+        <div style="position:absolute;top:14px;left:0;right:0;text-align:center;">
+          <div style="font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:4px;color:#fff;" id="room-title">ADMIN</div>
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:3px;" id="room-sub">ENGINEERING LOG ACCESS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="panel-right">
+      <div class="panel-header"><div class="panel-accent cyan"></div><div class="panel-title" id="right-panel-title">MODULE VIEWER</div></div>
+
+      <!-- ROUND 1: MCQ -->
+      <div id="r1-panel" class="question-box" style="display:none;">
+        <div class="question-card">
+          <!-- Header with Progress -->
+          <div class="q-card-header">
+            <div class="q-card-title">⬡ CREWMATE PROTOCOL — TECH VERIFICATION ⬡</div>
+            <div class="q-card-progress" id="q-progress">Q.01 / 20</div>
+          </div>
+
+          <!-- Main Content Grid -->
+          <div class="q-card-content">
+            
+            <!-- LEFT: ARIA Alerts & Ship Status -->
+            <div class="q-card-left">
+              <!-- ARIA Alert Section -->
+              <div class="q-left-section">
+                <div class="q-section-title">⚠ ARIA ALERT SYSTEM</div>
+                <div class="q-alert-box">
+                  <div class="q-alert-label">EMERGENCY BROADCAST</div>
+                  <div class="q-alert-text" id="q-alert-text">Unauthorized access detected in ship systems. Someone sabotaged core modules before the blackout.</div>
+                </div>
+              </div>
+
+              <!-- Ship Status Section -->
+              <div class="q-left-section">
+                <div class="q-section-title">🛢 SHIP STATUS</div>
+                <div class="q-status-list" id="q-status-display">
+                  <div class="q-status-row">
+                    <span class="q-status-name">ADMIN</span>
+                    <span class="q-status-badge active">ACTIVE</span>
+                  </div>
+                  <div class="q-status-row">
+                    <span class="q-status-name">ELECTRICAL</span>
+                    <span class="q-status-badge corrupt">CORRUPT</span>
+                  </div>
+                  <div class="q-status-row">
+                    <span class="q-status-name">NAVIGATION</span>
+                    <span class="q-status-badge corrupt">CORRUPT</span>
+                  </div>
+                  <div class="q-status-row">
+                    <span class="q-status-name">QR SWEEP</span>
+                    <span class="q-status-badge corrupt">CORRUPT</span>
+                  </div>
+                  <div class="q-status-row">
+                    <span class="q-status-name">MEDBAY</span>
+                    <span class="q-status-badge corrupt">CORRUPT</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Crew Data Section -->
+              <div class="q-left-section">
+                <div class="q-section-title">👥 CREW PRESENT</div>
+                <div class="q-alert-box" style="padding:8px;background:rgba(0,212,255,0.08);border-color:rgba(0,212,255,0.2);">
+                  <div style="font-family:var(--font-mono);font-size:10px;color:var(--text2);line-height:1.6;">
+                    • Red — Analyzing<br>
+                    • Blue — Standby<br>
+                    • Green — Waiting<br>
+                    • Purple — Alert<br>
+                    • Yellow — Unknown
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CENTER: Character Display -->
+            <div class="q-card-center">
+              <div class="q-character-label">CURRENT CREWMATE</div>
+              <div class="q-character-display" id="q-character-container">
+                <svg class="q-character-svg" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="40" cy="70" rx="20" ry="14" fill="#C62828"/>
+                  <rect x="20" y="60" width="12" height="18" rx="3" fill="#7F0000"/>
+                  <rect x="48" y="60" width="12" height="18" rx="3" fill="#7F0000"/>
+                  <ellipse cx="40" cy="45" rx="20" ry="22" fill="#C62828"/>
+                  <rect x="24" y="35" width="32" height="14" rx="7" fill="#4FC3F7" opacity="0.9"/>
+                  <circle cx="32" cy="32" r="3" fill="#001a2e" opacity="0.6"/>
+                  <circle cx="48" cy="32" r="3" fill="#001a2e" opacity="0.6"/>
+                </svg>
+              </div>
+              <div class="q-character-name" id="q-character-name">CREWMATE_PROFILE_01</div>
+            </div>
+
+            <!-- RIGHT: Question & Options -->
+            <div class="q-card-right">
+              <div class="q-label">ANALYSIS MATRIX</div>
+              <div class="q-number" id="q-num">Q.01</div>
+              <div class="q-text" id="q-text">Loading question...</div>
+              <div class="q-options" id="q-options"></div>
+            </div>
+
+            <!-- BOTTOM: Story & Submit -->
+            <div class="q-card-bottom">
+              <div class="q-story-section">
+                <div class="q-story-label">📡 SITUATION REPORT</div>
+                <div class="q-story-text" id="q-story-text">The Admin room lights flicker. ARIA routed backup power to the terminal. Verify your knowledge to unlock the next sector.</div>
+              </div>
+              <div class="q-feedback-msg" id="q-feedback" style="display:none;"></div>
+              <button class="btn-submit" id="btn-submit-r1" onclick="submitR1()">VERIFY & SUBMIT</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ROUND 2: Debugging -->
+      <div id="r2-panel" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+        <div class="module-active-nodes" id="module-nodes"></div>
+        <div style="padding:0 14px 8px;">
+          <div style="font-family:var(--font-display);font-size:10px;color:var(--text2);letter-spacing:1px;" id="active-module-name">MODULE: POWER ROUTER</div>
+        </div>
+        <div id="r2-code-area" style="padding:0 14px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;"></div>
+        <div style="padding:10px 14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+          <div style="font-family:var(--font-display);font-size:9px;color:var(--text2);letter-spacing:1px;">YOUR ANSWER</div>
+          <input class="text-input" id="r2-answer" placeholder="Type the buggy line here..." />
+          <button class="btn-submit" onclick="submitR2()">SUBMIT ANALYSIS</button>
+          <div class="feedback-msg" id="r2-feedback" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- ROUND 3: Navigation -->
+      <div id="r3-panel" style="display:none;" class="question-box">
+        <div class="r3-hint">
+          <div style="font-family:var(--font-display);font-size:9px;color:var(--cyan);letter-spacing:2px;margin-bottom:8px;">SIGNAL INTERCEPT — ARIA</div>
+          The impostor left a message in the <span class="highlight">ship's source manifest</span>.<br><br>
+          Crewmates who know how to read between the lines will find it.<br><br>
+          Check where the <span class="highlight">machines keep their secrets</span>. Right-click. Inspect. Look for the hidden signal in the <span class="highlight">CSS comments</span>.
+        </div>
+        <div class="q-text">Enter the access code you discovered:</div>
+        <input class="text-input" id="r3-answer" placeholder="Enter the hidden code..." />
+        <div class="feedback-msg" id="r3-feedback" style="display:none;"></div>
+        <button class="btn-submit" onclick="submitR3()">DECODE SIGNAL</button>
+      </div>
+
+      <!-- ROUND 4: QR Fragments -->
+      <div id="r4-panel" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+        <div style="padding:10px 14px 4px;font-family:var(--font-mono);font-size:11px;color:var(--text2);line-height:1.6;">Explore the map. Collect <span style="color:var(--yellow)">5 QR fragments</span> hidden across the ship. Combine them to decode the password.</div>
+        <div class="qr-fragments" id="qr-frags-display"></div>
+        <div style="padding:0 14px 8px;font-family:var(--font-display);font-size:9px;color:var(--yellow);letter-spacing:1px;" id="qr-collect-count">COLLECTED: 0 / 5</div>
+        <div style="padding:0 14px;display:flex;flex-direction:column;gap:8px;margin-top:auto;border-top:1px solid var(--border);padding-top:10px;padding-bottom:10px;">
+          <input class="text-input" id="r4-answer" placeholder="Enter QR password..." />
+          <button class="btn-submit" onclick="submitR4()">UNLOCK ACCESS</button>
+          <div class="feedback-msg" id="r4-feedback" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- ROUND 5: Folders -->
+      <div id="r5-panel" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+        <div style="padding:10px 14px 4px;font-family:var(--font-mono);font-size:11px;color:var(--text2);line-height:1.6;">Review each file. The impostor's folder contains the most anomalies. Select carefully — one wrong vote and they escape.</div>
+        <div class="folder-grid" id="folder-grid"></div>
+        <div style="padding:0 14px;margin-top:auto;border-top:1px solid var(--border);padding-top:10px;padding-bottom:10px;">
+          <button class="btn-submit" onclick="submitR5()">VOTE IMPOSTOR</button>
+          <div class="feedback-msg" id="r5-feedback" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM PROGRESS BAR -->
+    <div class="panel-bottom">
+      <div class="round-indicators" id="round-dots"></div>
+      <div class="prog-label">PROGRESS</div>
+      <div class="prog-bar-wrap"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+      <div class="prog-count" id="prog-count">0 / 5</div>
+      <div style="font-family:var(--font-mono);font-size:10px;color:var(--text2);margin-left:auto;" id="sub-progress"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TRANSITION SCREEN -->
+<div id="transition" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:100;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+  <div class="trans-icon" id="trans-icon">✅</div>
+  <div class="trans-title" id="trans-title">ROUND COMPLETE</div>
+  <div class="trans-sub" id="trans-sub">MOVING TO NEXT SECTOR...</div>
+  <div class="trans-bar"><div class="trans-fill" id="trans-fill"></div></div>
+</div>
+
+<!-- WIN SCREEN -->
+<div id="win" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:200;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+  <div style="font-size:80px;margin-bottom:1rem;">🏆</div>
+  <div class="win-title">IMPOSTOR FOUND</div>
+  <div style="font-family:var(--font-display);font-size:1rem;color:var(--text2);letter-spacing:3px;margin-bottom:1rem;">MISSION COMPLETE — SKELD-9 SECURE</div>
+  <div class="win-time">⏱ <span id="win-time-display">--:--:--</span></div>
+  <div class="win-msg">You identified the saboteur, decoded the corrupted modules, and restored ship systems. Crewmate Protocol: <span style="color:var(--green)">PASSED</span>.</div>
+  <button class="btn-primary" onclick="location.reload()">PLAY AGAIN</button>
+</div>
+
+<!-- POPUP OVERLAY (R2) -->
+<div id="popup-overlay">
+  <div class="popup">
+    <div class="popup-header">
+      <div class="popup-title" id="popup-title">MODULE: POWER ROUTER — CORRUPTED</div>
+      <button class="popup-close" onclick="closePopup()">✕</button>
+    </div>
+    <div class="popup-body" id="popup-body"></div>
+  </div>
+</div>
+
+<!-- HOW TO PLAY MODAL -->
+<div id="htp-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:150;align-items:center;justify-content:center;">
+  <div class="popup" style="max-width:560px;">
+    <div class="popup-header">
+      <div class="popup-title">HOW TO PLAY — CREWMATE PROTOCOL</div>
+      <button class="popup-close" onclick="document.getElementById('htp-overlay').style.display='none'">✕</button>
+    </div>
+    <div class="popup-body">
+      <div style="font-family:var(--font-body);font-size:13px;color:var(--text);line-height:1.8;display:flex;flex-direction:column;gap:12px;">
+        <div><span style="color:var(--red2);font-family:var(--font-display);font-size:10px;letter-spacing:1px;">ROUND 1 — ADMIN</span><br>Answer 20 tech MCQ questions correctly to unlock the Electrical room.</div>
+        <div><span style="color:var(--red2);font-family:var(--font-display);font-size:10px;letter-spacing:1px;">ROUND 2 — ELECTRICAL</span><br>Open 5 corrupted modules. Each has a buggy snippet of code. Type the exact line that contains the error.</div>
+        <div><span style="color:var(--cyan);font-family:var(--font-display);font-size:10px;letter-spacing:1px;">ROUND 3 — NAVIGATION</span><br>A hidden message is embedded in this page's source code. Right-click → View Page Source, or open Dev Tools (F12) and look in the CSS. Enter the code you find.</div>
+        <div><span style="color:var(--yellow);font-family:var(--font-display);font-size:10px;letter-spacing:1px;">ROUND 4 — FULL MAP</span><br>Click each room area on the map to collect 5 QR fragments. Once all are collected, combine them to read a password and enter it to advance.</div>
+        <div><span style="color:var(--purple);font-family:var(--font-display);font-size:10px;letter-spacing:1px;">ROUND 5 — MEDBAY</span><br>Examine 5 folders of crew data. One crewmate's files have the most anomalies — that's the impostor. Select wisely and vote.</div>
+        <div style="border-top:1px solid var(--border);padding-top:10px;color:var(--text2);font-size:12px;">⏱ A timer runs throughout. Your final time is your score. No skipping rounds. Good luck.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  GAME DATA
+// ============================================================
+
+const R1_QUESTIONS = [
+  {q:"What does HTTP stand for?",opts:["HyperText Transfer Protocol","High Transfer Text Protocol","Hyper Transport Text Protocol","Host Transfer Text Protocol"],ans:0},
+  {q:"Which data structure uses LIFO (Last In, First Out) order?",opts:["Queue","Stack","Linked List","Tree"],ans:1},
+  {q:"What is the time complexity of binary search?",opts:["O(n)","O(n²)","O(log n)","O(1)"],ans:2},
+  {q:"In CSS, which property controls the spacing between lines of text?",opts:["letter-spacing","line-height","text-indent","word-spacing"],ans:1},
+  {q:"Which of these is NOT a JavaScript data type?",opts:["Boolean","Float","String","Symbol"],ans:1},
+  {q:"What does SQL stand for?",opts:["Structured Query Language","Simple Query Language","Structured Question Language","Sequential Query Language"],ans:0},
+  {q:"Which OSI layer is responsible for routing?",opts:["Data Link","Transport","Network","Session"],ans:2},
+  {q:"What is the purpose of a foreign key in a database?",opts:["To encrypt data","To link two tables together","To index a column","To create a primary key"],ans:1},
+  {q:"Which sorting algorithm has the best average-case complexity?",opts:["Bubble Sort","Insertion Sort","Merge Sort","Quick Sort"],ans:3},
+  {q:"In Python, what is a 'decorator'?",opts:["A class that adds styling","A function that modifies another function","A type of loop","A data structure"],ans:1},
+  {q:"What does DNS stand for?",opts:["Domain Name System","Data Network Service","Digital Name Server","Domain Node Service"],ans:0},
+  {q:"Which protocol is used for secure web browsing?",opts:["HTTP","FTP","HTTPS","SSH"],ans:2},
+  {q:"What is the result of 2^8?",opts:["64","128","256","512"],ans:2},
+  {q:"Which of these is a NoSQL database?",opts:["PostgreSQL","MySQL","MongoDB","SQLite"],ans:2},
+  {q:"What does API stand for?",opts:["Application Programming Interface","Advanced Program Integration","Application Process Interface","Automated Programming Interface"],ans:0},
+  {q:"In Git, which command creates a new branch?",opts:["git branch new","git checkout -b","git new branch","git create branch"],ans:1},
+  {q:"What is a 'race condition' in programming?",opts:["A fast algorithm","A bug where timing affects program correctness","A competition between threads","An infinite loop"],ans:1},
+  {q:"Which HTML tag is used for the largest heading?",opts:["<h6>","<h1>","<header>","<head>"],ans:1},
+  {q:"What is 'Big O notation' used for?",opts:["Database optimization","Measuring algorithm time/space complexity","CSS performance","Network bandwidth"],ans:1},
+  {q:"Which of these is an example of polymorphism?",opts:["Using a class","Overriding a method in a subclass","Creating a variable","Using an array"],ans:1},
+];
+
+const R2_MODULES = [
+  {
+    id:"01", name:"POWER ROUTER", status:"CORRUPTED",
+    desc:"This module routes electrical power across the ship grid using BFS traversal.",
+    code:[
+      "def route_power(grid):",
+      "    n = len(grid)",
+      "    m = len(grid[0])",
+      "    visited = [[False]*m for _ in range(n)]",
+      "    stack = [(0,0)]",
+      "    visited[0][0] = True",
+      "",
+      "    while stack:",
+      "        x, y = stack.pop()",
+      "        for dx, dy in [(1,0),(-1,0),(0,1),(0,-1)]:",
+      "            nx, ny = x + dx, y + dy",
+      "            if 0 <= nx < n and 0 <= ny < m:",
+      "                if grid[nx][ny] == 1 and not visited[nx][ny]:",
+      "                    visited[nx][ny] = True",
+      "                    stack.append((nx, ny))",
+      "",
+      "    # Check if power reached the output node",
+      "    return visited[n-1][m-1]",
+    ],
+    bugLine:"    stack = [(0,0)]",
+    bugHint:"The function claims BFS but uses a stack (LIFO). BFS requires a queue (FIFO). The bug is on the stack initialization line.",
+    answer:"stack = [(0,0)]"
+  },
+  {
+    id:"02", name:"CIRCUIT CALIBRATOR", status:"CORRUPTED",
+    desc:"Calibrates circuit voltage levels by iterating through sensor readings.",
+    code:[
+      "def calibrate_circuit(readings):",
+      "    total = 0",
+      "    count = 0",
+      "    for i in range(len(readings) + 1):",
+      "        total += readings[i]",
+      "        count += 1",
+      "    average = total / count",
+      "    return average",
+    ],
+    bugLine:"    for i in range(len(readings) + 1):",
+    bugHint:"The range goes one index beyond the list length, causing an IndexError on the last iteration.",
+    answer:"for i in range(len(readings) + 1):"
+  },
+  {
+    id:"03", name:"FUSE CONTROLLER", status:"CORRUPTED",
+    desc:"Controls fuse states across the electrical grid.",
+    code:[
+      "class FuseController:",
+      "    def __init__(self):",
+      "        self.fuses = {}",
+      "",
+      "    def set_fuse(self, fuse_id, state):",
+      "        self.fuses[fuse_id] = state",
+      "",
+      "    def is_tripped(self, fuse_id):",
+      "        return self.fuses[fuse_id] == False",
+      "",
+      "    def reset_all(self):",
+      "        for fuse in self.fuses:",
+      "            self.fuses[fuse] = True",
+      "",
+      "    def count_tripped(self):",
+      "        return sum(1 for v in self.fuses if v == False)",
+    ],
+    bugLine:"        return sum(1 for v in self.fuses if v == False)",
+    bugHint:"Iterating over a dict yields keys, not values. Should iterate over self.fuses.values().",
+    answer:"return sum(1 for v in self.fuses if v == False)"
+  },
+  {
+    id:"04", name:"POWER DISTRIBUTOR", status:"CORRUPTED",
+    desc:"Distributes power loads across ship sectors using recursive divide and conquer.",
+    code:[
+      "def distribute_power(load, sectors):",
+      "    if sectors == 0:",
+      "        return 0",
+      "    if sectors == 1:",
+      "        return load",
+      "    half = sectors // 2",
+      "    left = distribute_power(load / 2, half)",
+      "    right = distribute_power(load / 2, sectors - half)",
+      "    return left + right",
+    ],
+    bugLine:"    if sectors == 0:",
+    bugHint:"When sectors is 0, dividing load among 0 sectors should raise an error or be prevented upstream. But critically, the function returns 0 instead of raising, silently losing power — the actual bug is the base case returns 0 (power disappears).",
+    answer:"if sectors == 0:"
+  },
+  {
+    id:"05", name:"ENERGY STABILIZER", status:"CORRUPTED",
+    desc:"Stabilizes energy spikes using a sliding window maximum algorithm.",
+    code:[
+      "from collections import deque",
+      "",
+      "def stabilize_energy(values, k):",
+      "    result = []",
+      "    window = deque()",
+      "    for i, v in enumerate(values):",
+      "        while window and window[0] < i - k:",
+      "            window.popleft()",
+      "        while window and values[window[-1]] < v:",
+      "            window.pop()",
+      "        window.append(i)",
+      "        if i >= k - 1:",
+      "            result.append(values[window[0]])",
+      "    return result",
+    ],
+    bugLine:"        while window and window[0] < i - k:",
+    bugHint:"The condition should be `<= i - k` to correctly remove elements that fall outside the window of size k. Using strict less-than keeps one extra stale element.",
+    answer:"while window and window[0] < i - k:"
+  }
+];
+
+const R4_ROOMS = [
+  {id:"cafe", name:"CAFETERIA", x:80, y:70, w:100, h:70},
+  {id:"navig", name:"NAVIGATION", x:310, y:70, w:90, h:60},
+  {id:"weap", name:"WEAPONS", x:420, y:70, w:90, h:60},
+  {id:"elec2", name:"ELECTRICAL", x:80, y:175, w:80, h:60},
+  {id:"med2", name:"MEDBAY", x:500, y:175, w:110, h:60},
+];
+
+const R5_FOLDERS = [
+  {
+    name:"RED — TASK HISTORY", icon:"📁",
+    entries:["Completed wires in Electrical ✓","Fixed O2 ✓","Submitted admin scan ✓"],
+    anomalies:0, id:"red"
+  },
+  {
+    name:"CYAN — PERSONAL PROFILE", icon:"📂",
+    entries:["Role: Engineer","Joined: Cycle 4","Commendations: 3"],
+    anomalies:1, id:"cyan",
+    note:"Access log shows login from Reactor — but Cyan was assigned to Cafeteria."
+  },
+  {
+    name:"PURPLE — MESSAGE HISTORY", icon:"📁",
+    entries:["'Everyone check reactor'","'I saw Blue near vents'","'Going to fix lights'"],
+    anomalies:2, id:"purple",
+    note:"Two messages sent while crewmate was supposedly dead. Kill cooldown mismatch detected."
+  },
+  {
+    name:"BLACK — ACCESS LOGS", icon:"📂",
+    entries:["Cafeteria 08:02","Reactor 08:05","Electrical 08:06","Weapons 08:06"],
+    anomalies:5, id:"black",
+    note:"Present in two locations simultaneously at 08:06. Vent usage logged × 3. Kill event matches vent exit sequence. HIGH CONFIDENCE IMPOSTOR."
+  },
+  {
+    name:"ORANGE — TASK HISTORY", icon:"📁",
+    entries:["Completed asteroid shield ✓","Submitted nav calibration ✓","Card swipe in admin ✓"],
+    anomalies:0, id:"orange"
+  },
+];
+
+// ============================================================
+//  GAME STATE
+// ============================================================
+
+let currentRound = 0;
+let r1Current = 0;
+let r1Selected = null;
+let r2CurrentModule = 0;
+let r2Solved = [];
+let r4Collected = [];
+let r5Selected = null;
+let timerInterval = null;
+let timerSeconds = 0;
+let gameStarted = false;
+let roundsComplete = 0;
+
+// ============================================================
+//  TIMER
+// ============================================================
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    const h = String(Math.floor(timerSeconds/3600)).padStart(2,'0');
+    const m = String(Math.floor((timerSeconds%3600)/60)).padStart(2,'0');
+    const s = String(timerSeconds%60).padStart(2,'0');
+    document.getElementById('timer').textContent = `${h}:${m}:${s}`;
+  }, 1000);
+}
+
+function formatTime(secs) {
+  const h = String(Math.floor(secs/3600)).padStart(2,'0');
+  const m = String(Math.floor((secs%3600)/60)).padStart(2,'0');
+  const s = String(secs%60).padStart(2,'0');
+  return `${h}:${m}:${s}`;
+}
+
+// ============================================================
+//  LANDING / START
+// ============================================================
+
+function showHowToPlay() {
+  document.getElementById('htp-overlay').style.display = 'flex';
+}
+
+function startGame() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('game').style.display = 'block';
+  startTimer();
+  buildRoundDots();
+  goToRound(1);
+}
+
+function buildRoundDots() {
+  const c = document.getElementById('round-dots');
+  c.innerHTML = '';
+  for(let i=1;i<=5;i++) {
+    const d = document.createElement('div');
+    d.className = 'round-dot' + (i===1?' active':'');
+    d.id = 'rdot-'+i;
+    c.appendChild(d);
+  }
+}
+
+// ============================================================
+//  ROUND NAVIGATION
+// ============================================================
+
+const ROUND_CONFIG = [
+  null,
+  {title:"ADMIN",subtitle:"AUTHORIZATION TERMINAL",room:"admin",mapX:37,mapY:29,storyTitle:"ROUND 1/5",aria:"Access the Admin terminal. Someone planted false data in our crew records. Answer the tech verification questions to unlock the next sector.",story:"The Admin room lights flicker. ARIA routed backup power to the terminal. 20 questions stand between you and the truth."},
+  {title:"ELECTRICAL",subtitle:"ENGINEERING LOG ACCESS",room:"elec",mapX:32,mapY:72,storyTitle:"ROUND 2/5",aria:"5 corrupted code modules detected. The sabotage was surgical — each bug deliberate. Find them.",story:"Sparks fly from the fuse box. Five modules show critical errors. The impostor knew exactly how these systems worked. Every line is a clue."},
+  {title:"NAVIGATION",subtitle:"SIGNAL INTERCEPT",room:"nav",mapX:92,mapY:29,storyTitle:"ROUND 3/5",aria:"A hidden signal was embedded before the blackout. It's still there — if you know where to look.",story:"The nav console hums. ARIA detected an anomalous packet in the page manifest. Check the source. Find the hidden code."},
+  {title:"QR SWEEP",subtitle:"FRAGMENT RECOVERY",room:"map",mapX:155,mapY:75,storyTitle:"ROUND 4/5",aria:"QR fragments scattered across the ship. Collect all 5. Assemble the code. Don't let the impostor destroy them.",story:"The full ship map comes online. Five locations. Five pieces of a QR code. Click each room to collect the fragment hidden inside."},
+  {title:"MEDBAY",subtitle:"IMPOSTOR IDENTIFICATION",room:"medbay",mapX:210,mapY:29,storyTitle:"ROUND 5/5",aria:"Final scan initiated. One of the crew is not who they appear to be. Select the folder with the most anomalies — that is the impostor.",story:"The scanner hums in Medbay. ARIA pulled five crew profiles. Only one profile tells the truth about what happened. Vote carefully."},
+];
+
+function goToRound(r) {
+  currentRound = r;
+  const cfg = ROUND_CONFIG[r];
+  const gameMain = document.querySelector('.game-main');
+  const r1Panel = document.getElementById('r1-panel');
+
+  // Show/hide based on round
+  ['r2-panel','r3-panel','r4-panel','r5-panel'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.style.display = 'none';
+  });
+
+  if(r === 1) {
+    // Make questionnaire full-width card
+    gameMain.style.gridTemplateColumns = '1fr';
+    gameMain.style.gridTemplateRows = '1fr';
+    document.querySelector('.panel-left').style.display = 'none';
+    document.querySelector('.panel-bottom').style.display = 'none';
+    const panelCenter = document.querySelector('.panel-center');
+    panelCenter.style.display = 'flex';
+    panelCenter.style.alignItems = 'center';
+    panelCenter.style.justifyContent = 'center';
+    document.querySelector('.panel-right').style.display = 'flex';
+    document.querySelector('.panel-right').style.flex = '1';
+    document.querySelector('.panel-right').style.border = 'none';
+    document.querySelector('.panel-right').style.background = 'var(--bg)';
+    r1Panel.style.display = 'flex';
+    r1Panel.style.flex = '1';
+  } else {
+    // Restore normal layout
+    gameMain.style.gridTemplateColumns = '260px 1fr 320px';
+    gameMain.style.gridTemplateRows = '1fr auto';
+    document.querySelector('.panel-left').style.display = 'flex';
+    document.querySelector('.panel-bottom').style.display = 'flex';
+    document.querySelector('.panel-right').style.display = 'flex';
+    document.querySelector('.panel-right').style.flex = 'initial';
+    document.querySelector('.panel-right').style.border = '1px solid var(--border)';
+    document.querySelector('.panel-right').style.background = 'var(--panel)';
+    r1Panel.style.display = 'none';
+  }
+
+  // Update header
+  document.getElementById('room-label').textContent = 'SECTOR: ' + cfg.title;
+  document.getElementById('room-title').textContent = cfg.title;
+  document.getElementById('room-sub').textContent = cfg.subtitle;
+
+  // Update story
+  document.getElementById('aria-text').textContent = cfg.aria;
+  document.getElementById('story-text').textContent = cfg.story;
+  document.getElementById('story-round-label').textContent = cfg.storyTitle;
+
+  // Show correct room SVG
+  ['admin','elec','nav','map','medbay'].forEach(id => {
+    document.getElementById('room-'+id).setAttribute('display','none');
+  });
+  document.getElementById('room-'+cfg.room).setAttribute('display',r===1 ? 'none' : 'block');
+
+  // Map marker
+  const marker = document.getElementById('map-marker');
+  marker.setAttribute('cx', cfg.mapX);
+  marker.setAttribute('cy', cfg.mapY);
+
+  // Status tags
+  updateStatusTags(r);
+
+  // Init round
+  if(r===1) initR1();
+  else if(r===2) initR2();
+  else if(r===3) initR3();
+  else if(r===4) initR4();
+  else if(r===5) initR5();
+}
+
+function updateStatusTags(currentR) {
+  const labels = ['','ADMIN','ELECTRICAL','NAVIGATION','QR SWEEP','MEDBAY'];
+  for(let i=1;i<=5;i++) {
+    const el = document.getElementById('st-'+i);
+    const dot = document.getElementById('rdot-'+i);
+    if(i < currentR) {
+      el.textContent = 'CLEAR';
+      el.className = 'status-tag ok';
+      if(dot) { dot.className = 'round-dot done'; }
+    } else if(i === currentR) {
+      el.textContent = 'ACTIVE';
+      el.className = 'status-tag active';
+      if(dot) { dot.className = 'round-dot active'; }
+    } else {
+      el.textContent = 'CORRUPT';
+      el.className = 'status-tag corrupt';
+      if(dot) { dot.className = 'round-dot'; }
+    }
+  }
+  const pct = ((currentR-1)/5)*100;
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-count').textContent = (currentR-1) + ' / 5';
+}
+
+function showTransition(title, sub, icon, nextRound) {
+  const overlay = document.getElementById('transition');
+  overlay.style.display = 'flex';
+  document.getElementById('trans-title').textContent = title;
+  document.getElementById('trans-sub').textContent = sub;
+  document.getElementById('trans-icon').textContent = icon;
+  const fill = document.getElementById('trans-fill');
+  fill.style.width = '0%';
+  setTimeout(() => { fill.style.width = '100%'; }, 50);
+  setTimeout(() => {
+    overlay.style.display = 'none';
+    if(nextRound) goToRound(nextRound);
+    else showWin();
+  }, 2500);
+}
+
+function showWin() {
+  clearInterval(timerInterval);
+  document.getElementById('win').style.display = 'flex';
+  document.getElementById('win-time-display').textContent = formatTime(timerSeconds);
+}
+
+// ============================================================
+//  ROUND 1 — MCQ
+// ============================================================
+
+function initR1() {
+  document.getElementById('r1-panel').style.display = 'flex';
+  document.getElementById('right-panel-title').textContent = 'TECH VERIFICATION';
+  r1Current = 0;
+  r1Selected = null;
+  loadQuestion();
+}
+
+const CREWMATE_CHARACTERS = [
+  {name:'RED',color:'red',body:'#C62828',dark:'#7F0000',visor:'#4FC3F7'},
+  {name:'BLUE',color:'blue',body:'#1565C0',dark:'#0D47A1',visor:'#4FC3F7'},
+  {name:'GREEN',color:'green',body:'#388E3C',dark:'#1B5E20',visor:'#4FC3F7'},
+  {name:'PURPLE',color:'purple',body:'#6A1B9A',dark:'#311B92',visor:'#4FC3F7'},
+  {name:'YELLOW',color:'yellow',body:'#FBC02D',dark:'#F57F17',visor:'#1a1a1a'},
+  {name:'CYAN',color:'cyan',body:'#0097A7',dark:'#00838F',visor:'#4FC3F7'},
+];
+
+function getCrewmateCharacter(index) {
+  const char = CREWMATE_CHARACTERS[index % CREWMATE_CHARACTERS.length];
+  return `<svg class="q-character-svg" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Main body -->
+    <ellipse cx="40" cy="65" rx="24" ry="18" fill="${char.body}"/>
+    <!-- Legs -->
+    <rect x="20" y="80" width="10" height="16" rx="2" fill="${char.dark}"/>
+    <rect x="50" y="80" width="10" height="16" rx="2" fill="${char.dark}"/>
+    <!-- Upper body -->
+    <ellipse cx="40" cy="45" rx="24" ry="26" fill="${char.body}"/>
+    <!-- Visor -->
+    <ellipse cx="40" cy="38" rx="32" ry="16" fill="${char.visor}" opacity="0.85"/>
+    <!-- Visor shine -->
+    <ellipse cx="35" cy="35" rx="12" ry="8" fill="#ffffff" opacity="0.2"/>
+    <!-- Eyes through visor -->
+    <circle cx="32" cy="38" r="2.5" fill="#001a2e" opacity="0.8"/>
+    <circle cx="48" cy="38" r="2.5" fill="#001a2e" opacity="0.8"/>
+    <!-- Body accent lines -->
+    <line x1="40" y1="50" x2="40" y2="70" stroke="${char.dark}" stroke-width="1" opacity="0.3"/>
+    <!-- Shadow -->
+    <ellipse cx="40" cy="98" rx="26" ry="4" fill="#000000" opacity="0.2"/>
+  </svg>`;
+}
+
+function loadQuestion() {
+  const q = R1_QUESTIONS[r1Current];
+  const progressPct = Math.round(((r1Current + 1) / R1_QUESTIONS.length) * 100);
+  document.getElementById('q-progress').textContent = `Q.${String(r1Current+1).padStart(2,'0')} / 20`;
+  document.getElementById('q-num').textContent = `Q.${String(r1Current+1).padStart(2,'0')}`;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-feedback').style.display = 'none';
+  
+  // Update character
+  const charData = CREWMATE_CHARACTERS[r1Current % CREWMATE_CHARACTERS.length];
+  document.getElementById('q-character-container').innerHTML = getCrewmateCharacter(r1Current);
+  document.getElementById('q-character-name').textContent = `CREWMATE_${charData.name}`;
+  
+  // Update ARIA alert based on progress
+  const alerts = [
+    'Unauthorized access detected in ship systems. Someone sabotaged core modules before the blackout.',
+    'Power fluctuations detected across multiple sectors. Systems becoming unstable.',
+    'Anomalous data packets intercepted. Pattern matches impostor behavioral profile.',
+    'Security breach expanding. Multiple system corruptions detected simultaneously.',
+    'Critical: Crew verification failing. Unknown entity accessing restricted protocols.',
+    'Sabotage confirmed. Impostor is accessing administrative systems.',
+  ];
+  const alertIdx = Math.min(Math.floor((r1Current / R1_QUESTIONS.length) * alerts.length), alerts.length - 1);
+  document.getElementById('q-alert-text').textContent = alerts[alertIdx];
+  
+  // Update story based on progress
+  const stories = [
+    'The Admin room lights flicker. ARIA routed backup power to the terminal. Verify your knowledge to unlock the next sector.',
+    'Questions mount. The sabotage was methodical—clearly planned by someone with technical expertise.',
+    'Each answer brings clarity. You\'re building a profile of the impostor.',
+    'The pattern becomes clear. Someone on this crew has hidden capabilities.',
+    'Almost there. One more push to unlock the Electrical sector.',
+    'Final verifications underway. The Admin terminal is responding.',
+  ];
+  const storyIdx = Math.min(Math.floor((r1Current / R1_QUESTIONS.length) * stories.length), stories.length - 1);
+  document.getElementById('q-story-text').textContent = stories[storyIdx];
+  
+  r1Selected = null;
+
+  const keys = ['A','B','C','D'];
+  const container = document.getElementById('q-options');
+  container.innerHTML = '';
+  q.opts.forEach((opt,i) => {
+    const btn = document.createElement('div');
+    btn.className = 'q-option';
+    btn.innerHTML = `<span class="q-opt-key">${keys[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectOption(i);
+    btn.id = 'opt-'+i;
+    container.appendChild(btn);
+  });
+
+  document.getElementById('sub-progress').textContent = `Q ${r1Current+1}/20`;
+}
+
+function selectOption(idx) {
+  r1Selected = idx;
+  document.querySelectorAll('.q-option').forEach((el,i) => {
+    el.className = 'q-option' + (i===idx?' selected':'');
+  });
+}
+
+function submitR1() {
+  if(r1Selected === null) return;
+  const q = R1_QUESTIONS[r1Current];
+  const fb = document.getElementById('q-feedback');
+  if(r1Selected === q.ans) {
+    document.getElementById('opt-'+r1Selected).className = 'q-option correct';
+    fb.className = 'q-feedback-msg ok';
+    fb.textContent = '✓ CORRECT — Analysis verified. Proceeding...';
+    fb.style.display = 'block';
+    setTimeout(() => {
+      r1Current++;
+      if(r1Current >= R1_QUESTIONS.length) {
+        showTransition('ADMIN CLEARED','Moving to Electrical...','⚡',2);
+      } else {
+        loadQuestion();
+      }
+    }, 900);
+  } else {
+    document.getElementById('opt-'+r1Selected).className = 'q-option wrong';
+    document.getElementById('opt-'+q.ans).className = 'q-option correct';
+    fb.className = 'q-feedback-msg fail';
+    fb.textContent = '✗ INCORRECT — Re-analyzing. Try again.';
+    fb.style.display = 'block';
+    r1Selected = null;
+    setTimeout(() => {
+      loadQuestion();
+    }, 1500);
+  }
+}
+
+// ============================================================
+//  ROUND 2 — CODE DEBUGGING
+// ============================================================
+
+function initR2() {
+  const panel = document.getElementById('r2-panel');
+  panel.style.display = 'flex';
+  document.getElementById('right-panel-title').textContent = 'MODULE VIEWER';
+  r2Solved = [];
+  buildModuleNodes();
+  loadModule(0);
+}
+
+function buildModuleNodes() {
+  const c = document.getElementById('module-nodes');
+  c.innerHTML = '';
+  R2_MODULES.forEach((m,i) => {
+    const n = document.createElement('div');
+    n.className = 'module-node corrupt';
+    n.id = 'mnode-'+i;
+    n.innerHTML = `<div class="node-num">${m.id}</div><div class="node-name">${m.name.split(' ')[0]}</div><div class="node-status">CORRUPT</div>`;
+    n.onclick = () => loadModule(i);
+    c.appendChild(n);
+  });
+}
+
+function loadModule(idx) {
+  r2CurrentModule = idx;
+  const m = R2_MODULES[idx];
+  document.getElementById('active-module-name').textContent = 'MODULE: ' + m.name;
+  document.getElementById('r2-answer').value = '';
+  document.getElementById('r2-feedback').style.display = 'none';
+
+  document.querySelectorAll('.module-node').forEach((el,i) => {
+    const solved = r2Solved.includes(i);
+    el.className = 'module-node ' + (i===idx ? (solved?'solved':'corrupt') : (solved?'solved':''));
+  });
+
+  const area = document.getElementById('r2-code-area');
+  area.innerHTML = '';
+
+  // Code block
+  const block = document.createElement('div');
+  block.className = 'code-block';
+  block.innerHTML = `<div class="code-header">MODULE: ${m.name} — ${m.status}</div><div class="code-body">${m.code.map((line,i) => `<div class="code-line"><span class="code-ln">${String(i+1).padStart(2,' ')}</span><span class="code-txt">${escapeHtml(line)}</span></div>`).join('')}</div>`;
+  area.appendChild(block);
+
+  // Desc
+  const desc = document.createElement('div');
+  desc.style.cssText = 'font-family:var(--font-mono);font-size:11px;color:var(--text2);line-height:1.6;padding:4px 0;';
+  desc.textContent = m.desc;
+  area.appendChild(desc);
+
+  if(r2Solved.includes(idx)) {
+    const sd = document.createElement('div');
+    sd.className = 'feedback-msg ok';
+    sd.textContent = '✓ MODULE RESTORED — Bug identified and patched.';
+    area.appendChild(sd);
+  }
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function submitR2() {
+  const m = R2_MODULES[r2CurrentModule];
+  const val = document.getElementById('r2-answer').value.trim();
+  const fb = document.getElementById('r2-feedback');
+
+  if(!val) return;
+
+  // Flexible matching: check if answer contains the key buggy segment
+  const ansLower = val.toLowerCase().replace(/\s+/g,' ');
+  const bugLower = m.answer.toLowerCase().replace(/\s+/g,' ');
+  const correct = ansLower.includes(bugLower.trim()) || bugLower.includes(ansLower.trim()) || ansLower === bugLower;
+
+  if(correct) {
+    fb.className = 'feedback-msg ok';
+    fb.textContent = '✓ BUG IDENTIFIED — ' + m.bugHint;
+    fb.style.display = 'block';
+    if(!r2Solved.includes(r2CurrentModule)) {
+      r2Solved.push(r2CurrentModule);
+    }
+    document.getElementById('mnode-'+r2CurrentModule).className = 'module-node solved';
+    document.getElementById('mnode-'+r2CurrentModule).querySelector('.node-status').textContent = 'FIXED';
+    document.getElementById('sub-progress').textContent = `${r2Solved.length}/5 modules fixed`;
+
+    if(r2Solved.length === 5) {
+      setTimeout(() => showTransition('ELECTRICAL RESTORED','All modules repaired. Moving to Navigation...','🔌',3), 1200);
+    } else {
+      // Auto advance to next unsolved
+      setTimeout(() => {
+        const next = R2_MODULES.findIndex((_,i) => !r2Solved.includes(i));
+        if(next >= 0) loadModule(next);
+      }, 1500);
+    }
+  } else {
+    fb.className = 'feedback-msg fail';
+    fb.textContent = '✗ WRONG LINE — Keep looking. The bug is subtle.';
+    fb.style.display = 'block';
+  }
+}
+
+// ============================================================
+//  ROUND 3 — NAVIGATION (source code)
+// ============================================================
+
+function initR3() {
+  document.getElementById('r3-panel').style.display = 'flex';
+  document.getElementById('right-panel-title').textContent = 'SIGNAL INTERCEPT';
+  document.getElementById('sub-progress').textContent = 'Find the hidden code';
+}
+
+function submitR3() {
+  const val = document.getElementById('r3-answer').value.trim().toUpperCase();
+  const fb = document.getElementById('r3-feedback');
+  if(val === 'SKELD_ACCESS_CODE_7749') {
+    fb.className = 'feedback-msg ok';
+    fb.textContent = '✓ ACCESS GRANTED — Hidden signal decoded.';
+    fb.style.display = 'block';
+    setTimeout(() => showTransition('NAVIGATION CLEARED','Signal decoded. QR sweep initiating...','🔭',4), 1200);
+  } else {
+    fb.className = 'feedback-msg fail';
+    fb.textContent = '✗ INVALID CODE — Keep searching. Check the CSS.';
+    fb.style.display = 'block';
+  }
+}
+
+// ============================================================
+//  ROUND 4 — QR FRAGMENTS
+// ============================================================
+
+function initR4() {
+  document.getElementById('r4-panel').style.display = 'flex';
+  document.getElementById('right-panel-title').textContent = 'QR SWEEP';
+  r4Collected = [];
+  buildQRFragments();
+  addMapRoomClickHandlers();
+  document.getElementById('sub-progress').textContent = '0/5 fragments';
+}
+
+function buildQRFragments() {
+  const c = document.getElementById('qr-frags-display');
+  c.innerHTML = '';
+  R4_ROOMS.forEach((room,i) => {
+    const f = document.createElement('div');
+    f.className = 'qr-frag';
+    f.id = 'frag-'+i;
+    f.innerHTML = `<svg viewBox="0 0 50 50" fill="none"><rect x="5" y="5" width="15" height="15" fill="#ffd700" opacity="0.3"/><rect x="8" y="8" width="4" height="4" fill="#ffd700" opacity="0.5"/><rect x="25" y="5" width="5" height="5" fill="#ffd700" opacity="0.2"/><rect x="35" y="5" width="10" height="10" fill="#ffd700" opacity="0.3"/><rect x="5" y="30" width="10" height="10" fill="#ffd700" opacity="0.3"/><rect x="25" y="30" width="20" height="20" rx="2" fill="#ffd700" opacity="0.2"/><text x="25" y="28" fill="#8899aa" font-size="6" text-anchor="middle" font-family="monospace">${room.name}</text></svg>`;
+    f.title = 'Click room on map to collect';
+    c.appendChild(f);
+  });
+}
+
+function addMapRoomClickHandlers() {
+  // Make map SVG rooms clickable in R4
+  const mapSvg = document.querySelector('.skeld-map svg');
+  R4_ROOMS.forEach((room,i) => {
+    // Add invisible overlay on the center map
+    // We'll handle clicks on the center room SVG instead
+  });
+
+  // Override center room SVG clicks
+  const roomSvg = document.getElementById('room-svg');
+  roomSvg.style.cursor = 'crosshair';
+  roomSvg.onclick = (e) => {
+    if(currentRound !== 4) { roomSvg.style.cursor = ''; return; }
+    const rect = roomSvg.getBoundingClientRect();
+    const scaleX = 700 / rect.width;
+    const scaleY = 500 / rect.height;
+    const mx = (e.clientX - rect.left) * scaleX;
+    const my = (e.clientY - rect.top) * scaleY;
+
+    R4_ROOMS.forEach((room,i) => {
+      if(mx >= room.x && mx <= room.x+room.w && my >= room.y && my <= room.y+room.h) {
+        collectFragment(i);
+      }
+    });
+  };
+}
+
+function collectFragment(i) {
+  if(r4Collected.includes(i)) return;
+  r4Collected.push(i);
+  const frag = document.getElementById('frag-'+i);
+  if(frag) frag.className = 'qr-frag collected';
+  document.getElementById('qr-collect-count').textContent = `COLLECTED: ${r4Collected.length} / 5`;
+  document.getElementById('sub-progress').textContent = `${r4Collected.length}/5 fragments`;
+
+  if(r4Collected.length === 5) {
+    document.getElementById('qr-collect-count').textContent = '✓ ALL FRAGMENTS COLLECTED — Decode the QR!';
+    document.getElementById('qr-collect-count').style.color = 'var(--green)';
+    // Hint: password is IMPOSTOR_PROTOCOL
+    const hint = document.createElement('div');
+    hint.style.cssText = 'padding:0 14px;font-family:var(--font-mono);font-size:10px;color:var(--text2);';
+    hint.innerHTML = 'QR Code assembled. Scan or decode it. <span style="color:var(--yellow)">The fragments spell the password.</span>';
+    document.getElementById('qr-frags-display').after(hint);
+  }
+}
+
+function submitR4() {
+  const val = document.getElementById('r4-answer').value.trim().toUpperCase().replace(/[\s_-]/g,'');
+  const fb = document.getElementById('r4-feedback');
+  if(val === 'IMPOSTORPROTOCOL' || val === 'IMPOSTOR_PROTOCOL' || val === 'IMPOSTOR PROTOCOL') {
+    fb.className = 'feedback-msg ok';
+    fb.textContent = '✓ PASSWORD ACCEPTED — Impostor trail confirmed.';
+    fb.style.display = 'block';
+    setTimeout(() => showTransition('QR SWEEP COMPLETE','Final scan initiating in Medbay...','🔍',5), 1200);
+  } else {
+    fb.className = 'feedback-msg fail';
+    fb.textContent = '✗ INCORRECT PASSWORD — Collect all 5 fragments and decode the QR.';
+    fb.style.display = 'block';
+  }
+}
+
+// ============================================================
+//  ROUND 5 — IMPOSTOR FOLDERS
+// ============================================================
+
+function initR5() {
+  document.getElementById('r5-panel').style.display = 'flex';
+  document.getElementById('right-panel-title').textContent = 'CREW ANALYSIS';
+  r5Selected = null;
+  buildFolders();
+  document.getElementById('sub-progress').textContent = 'Select the impostor';
+}
+
+function buildFolders() {
+  const c = document.getElementById('folder-grid');
+  c.innerHTML = '';
+  R5_FOLDERS.forEach(f => {
+    const el = document.createElement('div');
+    el.className = 'folder-item';
+    el.id = 'fold-'+f.id;
+    const aLabel = f.anomalies === 0 ? 'CLEAN' : f.anomalies <= 2 ? f.anomalies+' ANOMALY' : f.anomalies+' ANOMALIES';
+    const aCls = f.anomalies === 0 ? 'low' : f.anomalies <= 2 ? '' : 'high';
+    el.innerHTML = `<div class="folder-name">${f.icon} ${f.name} <span class="anomaly-count ${aCls}" style="${f.anomalies===0?'background:rgba(0,255,136,0.1);color:var(--green);border:1px solid rgba(0,255,136,0.2);':f.anomalies<=2?'background:rgba(255,165,0,0.1);color:orange;border:1px solid rgba(255,165,0,0.2);':'background:rgba(232,64,64,0.1);color:var(--red2);border:1px solid rgba(232,64,64,0.3);'}">${aLabel}</span></div><div class="folder-meta">${f.entries.join(' • ')}${f.note?' | ⚠ '+f.note:''}</div>`;
+    el.onclick = () => selectFolder(f.id);
+    c.appendChild(el);
+  });
+}
+
+function selectFolder(id) {
+  r5Selected = id;
+  document.querySelectorAll('.folder-item').forEach(el => el.className = 'folder-item');
+  document.getElementById('fold-'+id).className = 'folder-item selected';
+}
+
+function submitR5() {
+  const fb = document.getElementById('r5-feedback');
+  if(!r5Selected) { fb.className='feedback-msg fail'; fb.textContent='Select a folder first.'; fb.style.display='block'; return; }
+  if(r5Selected === 'black') {
+    fb.className = 'feedback-msg ok';
+    fb.textContent = '✓ CORRECT — BLACK was the impostor. Mission complete.';
+    fb.style.display = 'block';
+    setTimeout(() => showTransition('IMPOSTOR IDENTIFIED','SKELD-9 systems restored. Mission accomplished.','🏆',null), 1500);
+  } else {
+    fb.className = 'feedback-msg fail';
+    fb.textContent = '✗ WRONG VOTE — That crewmate was innocent. Look more carefully.';
+    fb.style.display = 'block';
+    r5Selected = null;
+    document.querySelectorAll('.folder-item').forEach(el => el.className = 'folder-item');
+  }
+}
+
+// ============================================================
+//  POPUP (unused but wired)
+// ============================================================
+
+function closePopup() {
+  document.getElementById('popup-overlay').className = '';
+}
+</script>
+</body>
+</html>

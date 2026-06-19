@@ -121,7 +121,13 @@ const INSTRUCTIONS = [
 /* helpers removed: scrollTo and useRevealOnScroll were unused and caused linter warnings */
 
 /* ── Main Component ── */
-export default function LandingPage() {
+export default function LandingPage({ onStartGame }) {
+  const handleStartPlaying = () => {
+    if (onStartGame) {
+      onStartGame();
+    }
+  };
+
   return (
     <div className="lp-root">
       <GlobalStars />
@@ -140,7 +146,7 @@ export default function LandingPage() {
           <div className="hero-spacer" />
           <div className="hero-bottom">
             <div className="hero-btns">
-              <button className="btn-pixel" id="btn-start-playing">Start Playing</button>
+              <button className="btn-pixel" id="btn-start-playing" onClick={handleStartPlaying}>Start Playing</button>
               <button className="btn-pixel" id="btn-how-to-play">How to Play</button>
             </div>
             <img src={dotsImg} alt="Slide indicators" className="hero-dots-img" />
